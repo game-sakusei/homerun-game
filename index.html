@@ -9,15 +9,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
+:root{
+ /* 縦持ち横表示では画面下部バーがステージ右端に重なるため、その分を確保する */
+ --bar-reserve:max(92px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a1030;font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;color:#fff;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 50% 0%,#1b2a6b 0%,#0a1030 70%)}
 #stage{position:relative;flex:0 0 auto;overflow:hidden;border-radius:10px;box-shadow:0 18px 60px rgba(0,0,0,.55);transform-origin:center center}
 canvas#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-button{font-family:inherit;cursor:pointer;border:none;color:#fff}
+button{font-family:inherit;cursor:pointer;border:none;color:#fff;touch-action:manipulation}
 button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 /* ---------- HUD ---------- */
-#hud{position:absolute;top:0;left:0;right:0;padding:1.2% 1.6% 0;display:none;pointer-events:none;z-index:5}
+#hud{position:absolute;top:0;left:0;right:0;padding:1.6% 2% 0;display:none;pointer-events:none;z-index:5}
 #hud.on{display:block}
 #scorebar{display:flex;align-items:stretch;gap:1%;justify-content:center}
 .pcard{flex:0 1 28%;background:linear-gradient(180deg,rgba(10,18,54,.88),rgba(10,18,54,.72));border:2px solid rgba(255,255,255,.25);border-radius:14px;padding:.45em .8em;display:flex;align-items:center;gap:.6em;backdrop-filter:blur(3px)}
@@ -34,31 +39,34 @@ button:active{transform:scale(.96)}
 #turnlabel{font-size:.74em;font-weight:800;line-height:1.15;color:#ffd23f;white-space:nowrap}
 #timer small{font-size:.42em;font-weight:800;opacity:.9}
 /* pitch selection panel */
-#pitchpanel{position:absolute;top:15.5%;right:1.2%;width:46%;z-index:6;display:none;
+#pitchpanel{position:absolute;top:16%;right:max(28px,3%);width:min(50%,620px);z-index:6;display:none;
  background:linear-gradient(180deg,rgba(8,14,48,.94),rgba(8,14,48,.88));border:2px solid rgba(255,210,63,.65);
- border-radius:16px;padding:.55em .8em .7em;box-shadow:0 14px 36px rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+ border-radius:16px;padding:.65em .9em .8em;box-shadow:0 14px 36px rgba(0,0,0,.55);backdrop-filter:blur(3px)}
 #pitchpanel.on{display:block}
 #pitchtitle{font-weight:800;font-size:1.02em;color:#ffd23f;text-align:center;margin-bottom:.35em}
-.prow{display:flex;align-items:center;gap:.35em;margin-top:.32em}
-.prow .plabel{flex:0 0 4.6em;font-weight:800;font-size:.8em;text-align:right;opacity:.95}
-.prow .pbtns{display:flex;gap:.32em;flex:1;flex-wrap:wrap}
-.pbtn{flex:1 1 auto;padding:.42em .3em;border-radius:10px;font-weight:800;font-size:.86em;white-space:nowrap;
- background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.28);min-height:2.45em}
+.prow{display:flex;align-items:center;gap:.45em;margin-top:.42em}
+.prow .plabel{flex:0 0 5em;font-weight:800;font-size:.88em;text-align:right;opacity:.95}
+.prow .pbtns{display:flex;gap:.42em;flex:1;flex-wrap:nowrap;min-width:0}
+.pbtn{position:relative;flex:1 1 0;min-width:0;padding:.5em .35em;border-radius:11px;font-weight:800;font-size:.95em;line-height:1.18;
+ background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.28);min-height:2.85em}
+.pbtn::after{content:"";position:absolute;inset:-4px -3px;border-radius:13px}
 .pbtn small{display:block;font-size:.66em;font-weight:700;opacity:.85}
 .pbtn.sel{background:linear-gradient(180deg,#ffb74d,#f4511e);border-color:#ffd23f;box-shadow:0 0 12px rgba(255,160,40,.75)}
 .pbtn.ball.sel{background:linear-gradient(180deg,#4fc3f7,#1565c0)}
-#btnthrow{width:100%;margin-top:.55em;padding:.55em;border-radius:14px;font-size:1.25em;font-weight:800;
- background:linear-gradient(180deg,#66bb6a,#2e7d32);box-shadow:0 7px 20px rgba(0,0,0,.5),inset 0 -5px 0 rgba(0,0,0,.22);min-height:2.6em}
+#btnthrow{position:relative;width:100%;margin-top:.65em;padding:.6em;border-radius:14px;font-size:1.3em;font-weight:800;
+ background:linear-gradient(180deg,#66bb6a,#2e7d32);box-shadow:0 7px 20px rgba(0,0,0,.5),inset 0 -5px 0 rgba(0,0,0,.22);min-height:2.9em}
+#btnthrow::after{content:"";position:absolute;inset:-5px;border-radius:16px}
 #pitchhint{text-align:center;font-size:.74em;font-weight:700;opacity:.85;margin-top:.35em}
 @keyframes blink{from{opacity:1}to{opacity:.45}}
 #tbar{height:.42em;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:.25em}
 #tfill{height:100%;width:100%;background:linear-gradient(90deg,#ffd23f,#ff8a3f);border-radius:99px}
 #windchip{margin:.45em auto 0;width:fit-content;background:rgba(10,18,54,.78);border:1.5px solid rgba(255,255,255,.3);border-radius:99px;padding:.12em .9em;font-weight:800;font-size:.85em}
-#topbtns{position:absolute;top:1.2%;right:1.2%;display:none;gap:.45em;z-index:6}
+#topbtns{position:absolute;top:2%;right:max(28px,2.4%);display:none;gap:.6em;z-index:6}
 #topbtns.on{display:flex}
-.iconbtn{width:2.7em;height:2.7em;border-radius:50%;background:rgba(10,18,54,.82);border:2px solid rgba(255,255,255,.35);font-size:1.05em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.iconbtn{position:relative;width:3.1em;height:3.1em;border-radius:50%;background:rgba(10,18,54,.82);border:2px solid rgba(255,255,255,.35);font-size:1.1em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.iconbtn::after{content:"";position:absolute;inset:-9px;border-radius:50%}
 /* opponent inset */
-#inset{position:absolute;left:1.4%;top:16.5%;width:19%;min-width:150px;background:linear-gradient(180deg,rgba(10,18,54,.88),rgba(10,18,54,.75));border:2px solid #ff5a6e;border-radius:14px;padding:.5em .7em;display:none;z-index:5;pointer-events:none}
+#inset{position:absolute;left:max(18px,1.8%);top:17%;width:19%;min-width:158px;background:linear-gradient(180deg,rgba(10,18,54,.88),rgba(10,18,54,.75));border:2px solid #ff5a6e;border-radius:14px;padding:.5em .7em;display:none;z-index:5;pointer-events:none}
 #inset.on{display:block}
 #inset .row{display:flex;align-items:center;gap:.55em}
 #inset img{height:3.4em;width:auto}
@@ -68,17 +76,22 @@ button:active{transform:scale(.96)}
 #inset .res{font-size:.85em;font-weight:800;color:#ffd23f;min-height:1.2em}
 #inset .sc{font-size:.8em;opacity:.9;font-weight:700}
 /* gauge + action buttons */
-#actions{position:absolute;right:2%;bottom:3.2%;display:none;align-items:flex-end;gap:.8em;z-index:6}
+#actions{position:absolute;right:max(30px,3.4%);
+ bottom:max(28px,4.5%,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+ display:none;align-items:flex-end;gap:1.7em;z-index:6}
 #actions.on{display:flex}
+#actcol{display:flex;flex-direction:column;align-items:center;gap:.6em}
 #gaugewrap{text-align:center}
-#gaugelabel{font-size:.78em;font-weight:800;text-shadow:0 2px 4px rgba(0,0,0,.7);margin-bottom:.3em}
-#gauge{width:7.2em;height:1.05em;background:rgba(10,18,54,.8);border:2px solid rgba(255,255,255,.4);border-radius:99px;overflow:hidden;margin:0 auto}
+#gaugelabel{font-size:.85em;font-weight:800;text-shadow:0 2px 4px rgba(0,0,0,.7);margin-bottom:.32em}
+#gauge{width:8.4em;height:1.25em;background:rgba(10,18,54,.8);border:2px solid rgba(255,255,255,.4);border-radius:99px;overflow:hidden;margin:0 auto}
 #gfill{height:100%;width:0%;background:linear-gradient(90deg,#3fa9ff,#b45cff,#ffd23f);border-radius:99px;transition:width .25s}
 #gauge.full{border-color:#ffd23f;box-shadow:0 0 16px #ffd23f}
-.bigbtn{border-radius:50%;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 -6px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.45)}
-#swingbtn{width:7.4em;height:7.4em;font-size:1.25em;background:radial-gradient(circle at 35% 30%,#ff9d5c,#f4511e 70%)}
+.bigbtn{position:relative;border-radius:50%;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 -6px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.45)}
+.bigbtn::after{content:"";position:absolute;inset:-15px;border-radius:50%}
+#specialbtn::after{inset:-15px -6px -15px -15px}
+#swingbtn{width:7.9em;height:7.9em;font-size:1.28em;background:radial-gradient(circle at 35% 30%,#ff9d5c,#f4511e 70%)}
 #swingbtn small{font-size:.62em;font-weight:700;opacity:.92}
-#specialbtn{width:5.6em;height:5.6em;font-size:.95em;background:radial-gradient(circle at 35% 30%,#8e9eab,#455a64 70%);opacity:.55;filter:grayscale(.7)}
+#specialbtn{width:6.3em;height:6.3em;font-size:1.02em;background:radial-gradient(circle at 35% 30%,#8e9eab,#455a64 70%);opacity:.55;filter:grayscale(.7)}
 #specialbtn small{font-size:.6em;font-weight:700}
 #specialbtn.ready{opacity:1;filter:none;background:radial-gradient(circle at 35% 30%,#ffe082,#ff8f00 72%);animation:pulse .55s infinite alternate}
 @keyframes pulse{from{box-shadow:0 0 8px #ffd23f}to{box-shadow:0 0 30px #ffd23f,0 8px 22px rgba(0,0,0,.5)}}
@@ -88,7 +101,9 @@ button:active{transform:scale(.96)}
 #banner .sub{font-size:1.7em;font-weight:800;text-shadow:0 3px 10px rgba(0,0,0,.7)}
 #banner.pop{animation:pop 1.5s ease forwards}
 @keyframes pop{0%{opacity:0;transform:scale(.5)}14%{opacity:1;transform:scale(1.12)}24%{transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:scale(1.02) translateY(-8px)}}
-#pitchchip{position:absolute;left:50%;transform:translateX(-50%);bottom:2.4%;background:rgba(10,18,54,.82);border:1.5px solid rgba(255,255,255,.35);border-radius:99px;padding:.3em 1.1em;font-weight:800;font-size:.95em;display:none;z-index:5;pointer-events:none;white-space:nowrap}
+#pitchchip{position:absolute;left:50%;transform:translateX(-50%);
+ bottom:max(22px,3.2%,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+ max-width:92%;text-align:center;line-height:1.3;background:rgba(10,18,54,.82);border:1.5px solid rgba(255,255,255,.35);border-radius:99px;padding:.38em 1.15em;font-weight:800;font-size:.98em;display:none;z-index:5;pointer-events:none}
 #pitchchip.on{display:block}
 #countdown{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:8;pointer-events:none}
 #countdown span{font-size:9em;font-weight:800;text-shadow:0 8px 0 rgba(0,0,0,.3),0 18px 50px rgba(0,0,0,.65)}
@@ -113,10 +128,10 @@ button:active{transform:scale(.96)}
 #modes{margin-top:.8em;display:flex;flex-direction:column;align-items:center;gap:.55em;width:100%}
 #diffrow{display:flex;align-items:center;gap:.5em;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.8)}
 .seg{display:flex;background:rgba(10,18,54,.85);border:2px solid rgba(255,255,255,.35);border-radius:99px;overflow:hidden}
-.seg button{padding:.42em 1.15em;font-weight:800;font-size:.95em;background:transparent;min-height:2.5em}
+.seg button{padding:.5em 1.25em;font-weight:800;font-size:.98em;background:transparent;min-height:2.85em}
 .seg button.sel{background:linear-gradient(180deg,#ffb74d,#f4511e)}
 #modebtns{display:flex;gap:.7em;flex-wrap:wrap;justify-content:center}
-.modebtn{border-radius:16px;padding:.62em 1.5em;font-size:1.18em;font-weight:800;box-shadow:0 7px 20px rgba(0,0,0,.5),inset 0 -5px 0 rgba(0,0,0,.22),inset 0 2px 0 rgba(255,255,255,.4);min-height:2.9em}
+.modebtn{border-radius:16px;padding:.68em 1.55em;font-size:1.2em;font-weight:800;box-shadow:0 7px 20px rgba(0,0,0,.5),inset 0 -5px 0 rgba(0,0,0,.22),inset 0 2px 0 rgba(255,255,255,.4);min-height:3.15em}
 .modebtn small{display:block;font-size:.62em;font-weight:700;opacity:.92}
 #btnbot{background:linear-gradient(180deg,#42a5f5,#1565c0)}
 #btnkachi{background:linear-gradient(180deg,#ab47bc,#6a1b9a)}
@@ -128,8 +143,8 @@ button:active{transform:scale(.96)}
 #linkrow{display:none;gap:.5em;width:100%}
 #linkrow.on{display:flex}
 #linkinput{flex:1;min-width:0;font-family:inherit;font-size:.9em;padding:.55em .8em;border-radius:10px;border:2px solid rgba(255,255,255,.4);background:#fff;color:#1c2450}
-#btncopy{background:linear-gradient(180deg,#ffb74d,#f4511e);border-radius:10px;padding:.55em 1.2em;font-weight:800;font-size:1em;min-height:2.7em}
-#btnstart2p{display:none;background:linear-gradient(180deg,#66bb6a,#2e7d32);border-radius:14px;padding:.6em 2em;font-size:1.15em;font-weight:800;min-height:2.9em}
+#btncopy{background:linear-gradient(180deg,#ffb74d,#f4511e);border-radius:10px;padding:.6em 1.3em;font-weight:800;font-size:1.02em;min-height:3em}
+#btnstart2p{display:none;background:linear-gradient(180deg,#66bb6a,#2e7d32);border-radius:14px;padding:.65em 2.1em;font-size:1.18em;font-weight:800;min-height:3.15em}
 #btnstart2p.on{display:block}
 #howto{margin-top:.65em;background:rgba(10,18,54,.78);border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:.55em 1.1em;font-size:.86em;font-weight:700;line-height:1.55;text-align:center;max-width:94%}
 #kachiprogress{font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.8);display:none}
@@ -146,13 +161,101 @@ button:active{transform:scale(.96)}
 .vs{font-size:1.6em;font-weight:800;color:#90a4c8}
 #resultnote{font-weight:800;margin:.3em 0 .7em}
 .btnrow{display:flex;gap:.6em;justify-content:center;flex-wrap:wrap}
-.rbtn{border-radius:14px;padding:.62em 1.5em;font-size:1.08em;font-weight:800;min-height:2.9em;box-shadow:0 6px 16px rgba(0,0,0,.3),inset 0 -4px 0 rgba(0,0,0,.2)}
+.rbtn{border-radius:14px;padding:.68em 1.55em;font-size:1.1em;font-weight:800;min-height:3.15em;box-shadow:0 6px 16px rgba(0,0,0,.3),inset 0 -4px 0 rgba(0,0,0,.2)}
 .rbtn.main{background:linear-gradient(180deg,#ff9d5c,#f4511e)}
 .rbtn.sub{background:linear-gradient(180deg,#5c7cb8,#33507f)}
 #pausetitle{font-size:2.2em;font-weight:800;margin-bottom:.6em}
 #toast{position:absolute;left:50%;bottom:6%;transform:translateX(-50%) translateY(20px);background:rgba(10,18,54,.94);border:2px solid #ffd23f;border-radius:99px;padding:.5em 1.4em;font-weight:800;z-index:40;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:94%}
 #toast.on{opacity:1;transform:translateX(-50%)}
-@media (max-height:480px){#title{font-size:2.5em}.card img{height:6.4em}#subtitle{display:none}}
+#stage:has(#pitchpanel.on) #pitchchip{visibility:hidden}
+/* ---------- スマホ（縦持ち横表示／横持ち）: 大きく押しやすいボタン ---------- */
+@media (orientation:portrait) and (max-width:640px),(max-height:520px){
+ #hud{padding:10px 14px 0}
+ #scorebar{gap:6px}
+ .pcard{flex-basis:29%;padding:5px 8px;gap:7px;border-radius:12px}
+ .pcard img{height:30px}
+ .pcard .who{font-size:11px}.pcard .who small{font-size:10px}
+ .pcard .pts b{font-size:23px}.pcard .pts small{font-size:10px}
+ #timerbox{flex-basis:18%;padding:4px 5px;border-radius:12px}
+ #turnlabel{font-size:11px}#timer{font-size:22px}
+ #windchip{position:absolute;left:18px;top:178px;margin:0;font-size:11px;padding:2px 10px}
+ #inset{left:18px;top:70px;width:164px;min-width:0;padding:7px 9px;border-radius:12px}
+ #inset img{height:40px}
+ #inset .nm{font-size:13px}#inset .res{font-size:12px}#inset .sc{font-size:11px}
+ #topbtns{left:18px;right:auto;top:auto;
+  bottom:max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));gap:10px}
+ .iconbtn{width:46px;height:46px;font-size:18px}
+ #actions{gap:18px}
+ #actcol{gap:7px}
+ #gaugelabel{font-size:12px;margin-bottom:3px}
+ #gauge{width:76px;height:14px}
+ #swingbtn{width:96px;height:96px;font-size:19px}
+ #swingbtn small{font-size:11px}
+ #specialbtn{width:64px;height:64px;font-size:15px}
+ #specialbtn small{font-size:10px;line-height:1.15;padding:0 4px}
+ #pitchpanel{top:68px;right:28px;width:min(360px,56%);padding:6px 8px 8px;border-radius:14px}
+ #pitchtitle{font-size:15px;margin-bottom:2px;line-height:1.25}
+ .prow{gap:6px;margin-top:5px}
+ .prow .plabel{flex-basis:44px;font-size:11px}
+ .prow .pbtns{gap:6px}
+ .pbtn{font-size:12px;min-height:38px;padding:4px 2px;border-radius:10px}
+ .pbtn::after{inset:-3px}
+ .pbtn small{font-size:9px}
+ .pbtn[data-group="speed"] small{display:none}
+ #pitchpanel .prow:nth-child(4) .pbtn,#pitchpanel .prow:nth-child(5) .pbtn{min-height:34px;font-size:13px}
+ #btnthrow{font-size:19px;min-height:46px;margin-top:7px;padding:6px}
+ #pitchhint{display:none}
+ #pitchchip{left:calc(50% - 80px);font-size:13px;padding:6px 14px;max-width:calc(100% - 230px)}
+ #banner{top:27%}
+ #banner .big{font-size:38px}#banner .sub{font-size:17px}
+ #countdown span{font-size:80px}
+ #lobby{padding-top:8px}
+ #title{font-size:30px;margin-top:0}
+ #subtitle{display:none}
+ #chars{gap:5px}
+ .card{padding:6px 4px 7px;border-radius:13px}
+ .card img{height:42px}
+ .card .nm{font-size:15px}
+ .card .sp{font-size:9.5px;min-height:19px;line-height:1.2}
+ .stat{font-size:9.5px;margin-top:2px;gap:4px}
+ .stat .bar{height:6px}
+ #modes{margin-top:6px;gap:6px}
+ #diffrow{font-size:13px;gap:8px}
+ .seg button{min-height:42px;font-size:14px;padding:7px 16px}
+ #kachiprogress{font-size:13px}
+ #modebtns{gap:9px}
+ .modebtn{min-height:50px;font-size:17px;padding:8px 18px;border-radius:14px}
+ .modebtn small{font-size:11px}
+ #invitepanel{padding:10px 14px;gap:8px}
+ #invitestatus{font-size:13.5px}
+ #linkinput{min-height:46px;font-size:14px}
+ #btncopy{min-height:48px;font-size:15px}
+ #btnstart2p{min-height:52px;font-size:17px}
+ #howto{font-size:10.5px;line-height:1.35;padding:5px 10px;margin-top:6px}
+ .panel{padding:14px 18px 16px;border-radius:18px}
+ #resulttitle{font-size:34px}
+ .vside img{height:84px}.vside .nm{font-size:15px}.vside .sc{font-size:30px}.vside .dt{font-size:12px}
+ #resultnote{font-size:14px}
+ .rbtn{min-height:50px;font-size:16px;padding:10px 22px}
+ #pausetitle{font-size:28px}
+ #toast{font-size:14px;max-width:86%;white-space:normal;text-align:center;line-height:1.35}
+}
+/* ---------- 縦持ち横表示: 画面下部バー＝ステージ右端を避ける ---------- */
+@media (orientation:portrait){
+ #hud{padding:14px calc(var(--bar-reserve)*.62) 0 16px}
+ #actions{right:var(--bar-reserve);bottom:max(22px,env(safe-area-inset-left,0px))}
+ #pitchpanel{right:var(--bar-reserve);width:min(52%,calc(100% - var(--bar-reserve) - 120px))}
+ #topbtns{left:max(18px,env(safe-area-inset-top,0px));right:auto;top:auto;
+  bottom:max(18px,env(safe-area-inset-left,0px))}
+ #inset{left:max(18px,env(safe-area-inset-top,0px))}
+ #pitchchip{bottom:max(20px,env(safe-area-inset-left,0px));
+  max-width:calc(100% - 2*var(--bar-reserve))}
+ .overlay{padding-right:calc(var(--bar-reserve) + 10px)}
+ #banner{width:calc(92% - var(--bar-reserve))}
+ #countdown{padding-right:var(--bar-reserve)}
+ #toast{left:calc(50% - 46px);bottom:max(24px,env(safe-area-inset-left,0px));
+  max-width:calc(100% - 2*var(--bar-reserve));white-space:normal;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -174,8 +277,10 @@ button:active{transform:scale(.96)}
 <div id="inset"><div class="row"><img id="insetimg" alt=""><div><div class="nm" id="insetname">あいて</div><div class="res" id="insetres">打席に立ってるよ</div><div class="sc" id="insetsc">0てん・0本</div></div></div></div>
 <div id="pitchchip"></div>
 <div id="actions">
-  <div id="gaugewrap"><div id="gaugelabel">必殺ゲージ</div><div id="gauge"><div id="gfill"></div></div></div>
-  <button class="bigbtn" id="specialbtn">必殺<small id="specialname">スイング</small></button>
+  <div id="actcol">
+    <div id="gaugewrap"><div id="gaugelabel">必殺ゲージ</div><div id="gauge"><div id="gfill"></div></div></div>
+    <button class="bigbtn" id="specialbtn">必殺<small id="specialname">スイング</small></button>
+  </div>
   <button class="bigbtn" id="swingbtn">スイング<small>タップ！</small></button>
 </div>
 <div id="pitchpanel">
