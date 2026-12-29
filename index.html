@@ -107,19 +107,6 @@ button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 #swingbtn.now{background:radial-gradient(circle at 35% 30%,#b9f6ca,#00c853 68%,#ffd23f 115%);transform:scale(1.13);box-shadow:0 0 0 6px #ffd23f,0 0 44px #ffd23f,0 10px 24px rgba(0,0,0,.5)}
 #swingbtn.late{filter:grayscale(.55) brightness(.8)}
 #swingmain{display:block}
-#timingguide{position:absolute;left:47%;transform:translateX(-50%);bottom:5.4em;width:min(46%,600px);z-index:6;display:none;flex-direction:column;gap:.28em;pointer-events:none;
- background:rgba(8,14,48,.82);border:2px solid rgba(255,255,255,.35);border-radius:16px;padding:.5em .85em .55em;backdrop-filter:blur(3px);box-shadow:0 10px 28px rgba(0,0,0,.45)}
-#timingguide.on{display:flex}
-#timingguide.now{border-color:#ffd23f;box-shadow:0 0 26px rgba(255,210,63,.75)}
-#timinglabel{text-align:center;font-weight:800;font-size:1.12em;line-height:1.2;text-shadow:0 2px 6px rgba(0,0,0,.7)}
-#timingguide.now #timinglabel{color:#ffd23f;font-size:1.45em}
-#timingtrack{position:relative;height:1.5em;background:linear-gradient(90deg,rgba(79,195,247,.35),rgba(255,255,255,.14) 55%,rgba(255,90,110,.35));border:2px solid rgba(255,255,255,.55);border-radius:99px;overflow:hidden}
-#timingzone{position:absolute;top:0;bottom:0;background:linear-gradient(180deg,#ffe082,#ffb300);border-left:3px solid #fff;border-right:3px solid #fff;color:#4e2600;font-weight:800;font-size:.92em;display:flex;align-items:center;justify-content:center;white-space:nowrap}
-#timingmarker{position:absolute;top:-2px;bottom:-2px;width:7px;margin-left:-3.5px;background:#fff;border-radius:99px;box-shadow:0 0 0 2px rgba(8,14,48,.85),0 0 12px #fff;left:0%}
-#timingguide.now #timingmarker{background:#00e676}
-.tlab{position:absolute;top:50%;transform:translateY(-50%);font-weight:800;font-size:.8em;opacity:.95;text-shadow:0 1px 4px rgba(0,0,0,.8)}
-.tlab.early{left:.7em}.tlab.late{right:.7em}
-#timinghint{text-align:center;font-weight:700;font-size:.82em;opacity:.95;line-height:1.25}
 @keyframes pulse{from{box-shadow:0 0 8px #ffd23f}to{box-shadow:0 0 34px #ffd23f,0 8px 22px rgba(0,0,0,.5)}}
 #specialpitchbtn.ready{animation:pulse .55s infinite alternate}
 #buildmark{position:absolute;left:12px;top:6px;z-index:11;font-size:.68em;font-weight:700;opacity:.55;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.8)}
@@ -237,13 +224,6 @@ button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
  #foegauge{height:10px}
  #pitchhint{display:none}
  #pitchchip{left:calc(50% - 80px);font-size:13px;padding:6px 14px;max-width:calc(100% - 230px)}
- #timingguide{left:42%;width:min(46%,360px);bottom:56px;padding:5px 9px 6px;border-radius:13px;gap:3px}
- #timinglabel{font-size:14px}
- #timingguide.now #timinglabel{font-size:19px}
- #timingtrack{height:22px}
- #timingzone{font-size:12px}
- #timinghint{font-size:10.5px}
- #timingguide[data-state="wait"] #timinghint,#timingguide[data-state="ready"] #timinghint,#timingguide[data-state="now"] #timinghint,#timingguide[data-state="late"] #timinghint{display:none}
  #banner{top:27%}
  #banner .big{font-size:38px}#banner .sub{font-size:17px}
  #countdown span{font-size:80px}
@@ -288,7 +268,6 @@ button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
  #inset{left:max(18px,env(safe-area-inset-top,0px))}
  #pitchchip{bottom:max(20px,env(safe-area-inset-left,0px));
   max-width:calc(100% - 2*var(--bar-reserve))}
- #timingguide{left:calc(47% - var(--bar-reserve)/2);width:min(46%,calc(100% - var(--bar-reserve) - 250px))}
  .overlay{padding-right:calc(var(--bar-reserve) + 10px)}
  #banner{width:calc(92% - var(--bar-reserve))}
  #countdown{padding-right:var(--bar-reserve)}
@@ -316,11 +295,6 @@ button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 <div id="inset"><div class="row"><img id="insetimg" alt=""><div><div class="nm" id="insetname">あいて</div><div class="res" id="insetres">打席に立ってるよ</div><div class="sc" id="insetsc">0てん・0本</div></div></div>
 <div id="foegaugewrap"><div id="foegaugelabel">投手必殺ゲージ 0%</div><div id="foegauge"><div id="foegfill"></div></div></div></div>
 <div id="pitchchip"></div>
-<div id="timingguide" aria-live="polite">
-  <div id="timinglabel">① 白い輪をボールに合わせよう</div>
-  <div id="timingtrack"><span class="tlab early">早い</span><div id="timingzone">今！</div><span class="tlab late">遅い</span><div id="timingmarker"></div></div>
-  <div id="timinghint">② 青い輪が白い輪に重なった瞬間にスイング（ボール球は押さない）</div>
-</div>
 <div id="actions">
   <button class="bigbtn wait" id="swingbtn"><span id="swingmain">スイング</span><small id="swingsub">まだ待つ</small></button>
 </div>
@@ -382,7 +356,7 @@ button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
       <button id="btnstart2p">対戦スタート！</button>
     </div>
     <div id="howto">あそびかた：<b>先攻が10球→後攻が10球</b>打ってホームラン本数で勝負。投げる番は<b>球種・ストライク／ボール球・コース・球速（スローボール〜速い）</b>を選んで投球（相手には見えない）。<br>
-    打つ番は <b>①白い輪を来るボールに合わせる → ②青い輪が白い輪に重なって「今！」になった瞬間にスイング</b>。下のメーターの針が黄色い「今！」に入る瞬間でも分かるよ。早すぎ・遅すぎ・輪がずれるとホームランにならない。<b>ボール球は押さずに見送ると球数が減らない</b>、振ると飛ばないよ。<br>
+    打つ番は <b>①白い輪を来るボールに合わせる → ②青い輪が白い輪に重なって「今！」になった瞬間にスイング</b>。スイングボタンも「まだ待つ」→「もうすぐ」→「今！！押せ！」に変わるよ。早すぎ・遅すぎ・輪がずれるとホームランにならない。<b>ボール球は押さずに見送ると球数が減らない</b>、振ると飛ばないよ。<br>
     投げる番は投球で<b>必殺ゲージ</b>がたまり、満タンでキャラ専用の<b>投手必殺球</b>（消える球・超速球・ぐねぐね曲がる球など）が投げられる。打ちにくいけど、ジャストなら打てるよ。</div>
   </div>
 </div>
@@ -410,7 +384,7 @@ button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
   </div>
 </div></div>
 
-<div id="buildmark">build forge-20261229-hr2</div>
+<div id="buildmark">build forge-20261229-hr3</div>
 <div id="toast"></div>
 </div></div>
 <script>/* mqtt client (bundled inline for single-file build) */
@@ -713,15 +687,12 @@ function banner(big,sub,color){
  b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");
 }
 function pitchChip(txt){var c=$("pitchchip");c.textContent=txt;c.classList.add("on")}
-/* ---- 打つタイミング案内：輪＋メーター＋ボタンの3つで「今」を示す ---- */
+/* ---- 打つタイミング案内：ボール＋輪＋ボタンで「今」を示す（下部ゲージは置かない） ---- */
 var timingUI={state:""};
 function setTimingUI(state,label,hint,btnMain,btnSub){
  if(timingUI.state===state&&timingUI.label===label)return;
  timingUI.state=state;timingUI.label=label;
- var g=$("timingguide"),b=$("swingbtn");
- g.className="on"+(state==="now"?" now":"");g.dataset.state=state;
- $("timinglabel").textContent=label;
- if(hint)$("timinghint").textContent=hint;
+ var b=$("swingbtn");
  b.classList.remove("wait","ready","now","late","timing");
  if(state==="wait"||state==="idle"||state==="done")b.classList.add("wait");
  else if(state==="ready")b.classList.add("ready");
@@ -732,28 +703,17 @@ function setTimingUI(state,label,hint,btnMain,btnSub){
 }
 function timingSigma(p){return SPEEDS[p.speed].sigma*(p.sigmaMul||1)}
 function updateTimingGuide(){
- var g=$("timingguide");
- if(!G||G.over||G.phase!=="play"||!batterIsMe()){g.classList.remove("on");timingUI.state="";return}
+ if(!G||G.over||G.phase!=="play"||!batterIsMe()){timingUI.state="";return}
  var p=G.currentPitch;
  if(G.pitchPhase==="pitch"&&p&&!G.swung){
   var arrive=p.dur-G.pitchT,sig=timingSigma(p);
-  var before=Math.max(0.55,sig*7),span=before+0.28;
-  $("timingmarker").style.left=(clamp((before-arrive)/span,0,1)*100)+"%";
-  var zone=$("timingzone");
-  zone.style.left=((before-sig*0.55)/span*100)+"%";
-  zone.style.width=(sig*1.1/span*100)+"%";
-  if(arrive>0.22)setTimingUI("wait","まだ待つ… 青い輪が近づいてくる","①白い輪をボールに合わせる ②重なった瞬間に押す（ボール球は押さない）","スイング","まだ待つ");
-  else if(arrive>sig*0.55)setTimingUI("ready","もうすぐ… 重なったら押す！","針が黄色い「今！」に入る瞬間にスイング","もうすぐ","重なったら押す");
-  else if(arrive>=-sig*0.55)setTimingUI("now","今！ スイング！","ボール球っぽければ押さずに見送ろう","今！！","押せ！");
-  else setTimingUI("late","遅い… 通り過ぎた","次は青い輪が重なる瞬間に押そう","遅い！","次は早めに");
+  if(arrive>0.22)setTimingUI("wait","","","スイング","まだ待つ");
+  else if(arrive>sig*0.55)setTimingUI("ready","","","もうすぐ","重なったら押す");
+  else if(arrive>=-sig*0.55)setTimingUI("now","","","今！！","押せ！");
+  else setTimingUI("late","","","遅い！","次は早めに");
  }else if(G.pitchPhase==="wait"&&timingUI.state==="done"){
-  /* 結果のタイミング評価をそのまま見せる */
- }else if(G.pitchPhase==="windup"){
-  $("timingmarker").style.left="0%";
-  setTimingUI("wait","投げるよ… 白い輪を合わせよう","青い輪が白い輪に重なった瞬間にスイング（ボール球は押さない）","スイング","まだ待つ");
  }else{
-  $("timingmarker").style.left="0%";
-  setTimingUI("idle","① 白い輪をボールに合わせよう","② 青い輪が重なって「今！」になった瞬間にスイング","スイング","まだ待つ");
+  setTimingUI("idle","","","スイング","まだ待つ");
  }
 }
 function refreshTurnUI(){
@@ -844,7 +804,7 @@ function ballPos(p,t){
    x=lerp(PITCHER.handX,p.targetX+34,t)-smooth(0.55,1,t)*34;
    y=lerp(PITCHER.handY,p.targetY-96,t)+smooth(0.55,1,t)*96;
   }
-  return{x:x,y:y,r:7+10*t};
+  return{x:x,y:y,r:12+17*t};
  }
  x=lerp(PITCHER.handX,p.targetX,t);
  if(p.speed==="slowball")y=lerp(PITCHER.handY,p.targetY,t)-Math.sin(Math.PI*t)*105;
@@ -854,7 +814,7 @@ function ballPos(p,t){
   x=lerp(PITCHER.handX,p.targetX+46,t)-smooth(0.55,1,t)*46}
  else if(p.type==="change")y=lerp(PITCHER.handY,p.targetY-18,t)+smooth(0.5,1,t)*18-Math.sin(Math.PI*t)*14;
  else y=lerp(PITCHER.handY,p.targetY,t);
- return{x:x,y:y,r:7+10*t};
+ return{x:x,y:y,r:12+17*t};
 }
 function enterSelect(){
  if(!G||G.over)return;
@@ -1183,17 +1143,14 @@ function update(dt){
   }
   return b.t<b.dur+0.25;
  });
- if(!G||G.paused||G.over){
-  if(G&&G.over)$("timingguide").classList.remove("on");
-  return;
- }
+ if(!G||G.paused||G.over)return;
  G.swingT+=dt;
  /* 先行入力の実行（硬直が解けた瞬間、押した瞬間のタイミングで判定） */
  if(swingBuffer&&G.swingT>=0.30){
   var buf=swingBuffer;swingBuffer=null;
   if(performance.now()-buf.at<240&&G.pitchPhase==="pitch"&&!G.swung)doSwing(buf);
  }
- /* タイミング案内（輪・メーター・ボタン）を毎フレーム更新＋到着前の合図音 */
+ /* タイミング案内（輪・ボタン）を毎フレーム更新＋到着前の合図音 */
  updateTimingGuide();
  if(G.phase==="play"&&batterIsMe()&&G.pitchPhase==="pitch"&&G.currentPitch&&!G.swung){
   var arriveIn2=G.currentPitch.dur-G.pitchT;
@@ -1299,11 +1256,15 @@ function drawChar(id,cx,feetY,h,rot,squash,scaleX){
 function ellipse(x,y,rx,ry,fill){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill()}
 function drawBall(x,y,r,spin){
  ctx.save();ctx.translate(x,y);
+ /* 背景に埋もれないよう、暗い輪郭＋明るいハローを付ける */
+ var halo=ctx.createRadialGradient(0,0,r*0.6,0,0,r*1.9);
+ halo.addColorStop(0,"rgba(255,240,160,.55)");halo.addColorStop(0.55,"rgba(255,210,63,.28)");halo.addColorStop(1,"rgba(255,210,63,0)");
+ ctx.beginPath();ctx.arc(0,0,r*1.9,0,Math.PI*2);ctx.fillStyle=halo;ctx.fill();
  var g=ctx.createRadialGradient(-r*0.35,-r*0.35,r*0.15,0,0,r);
- g.addColorStop(0,"#ffffff");g.addColorStop(1,"#cfd8dc");
+ g.addColorStop(0,"#ffffff");g.addColorStop(0.75,"#ffffff");g.addColorStop(1,"#d7e3ea");
  ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
- ctx.strokeStyle="rgba(0,0,0,.18)";ctx.lineWidth=1;ctx.stroke();
- ctx.strokeStyle="#d32f2f";ctx.lineWidth=Math.max(1.2,r*0.11);
+ ctx.strokeStyle="#10204a";ctx.lineWidth=Math.max(2.6,r*0.20);ctx.stroke();
+ ctx.strokeStyle="#d32f2f";ctx.lineWidth=Math.max(2,r*0.17);ctx.lineCap="round";
  [-0.55,0.55].forEach(function(off){
   ctx.beginPath();
   for(var i=0;i<=10;i++){var a=-Math.PI/2+Math.PI*i/10+spin;
@@ -1513,7 +1474,7 @@ function draw(now){
   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText(txt,x,y+5);
  }
  plate(PITCHER.x,368,(bMe?G.foeName+"（投球）":"あなた（投球）"),bMe?"#ff5a6e":"#3fa9ff");
- if(showHandBall)drawBall(handX,handY,9.5,t*4);
+ if(showHandBall)drawBall(handX,handY,14,t*4);
  /* ---- strike zone ---- */
  if(G.phase==="play"&&!G.over){
   ctx.save();
@@ -1544,8 +1505,8 @@ function draw(now){
      var tt=Math.min(pt,1)-ti*0.035;if(tt<0)break;
      if(p.fx==="vanish"&&tt>=0.80&&tt<0.94)continue;
      var tp=ballPos(p,tt);
-     ctx.globalAlpha=0.5-ti*0.07;ctx.strokeStyle=p.spColor||"#ffd23f";
-     ctx.lineWidth=Math.max(2,bp.r*0.85-ti*1.4);
+     ctx.globalAlpha=0.72-ti*0.09;ctx.strokeStyle=p.spColor||"#ffd23f";
+     ctx.lineWidth=Math.max(3,bp.r*0.95-ti*1.6);
      ctx.beginPath();ctx.moveTo(tp.x,tp.y);
      var tp2=ballPos(p,Math.min(1,tt+0.02));ctx.lineTo(tp2.x,tp2.y);ctx.stroke();
     }
@@ -1560,9 +1521,18 @@ function draw(now){
     ctx.save();ctx.shadowColor=p.spColor||"#ffd23f";ctx.shadowBlur=26;
     drawBall(bp.x,bp.y,bp.r,t*16);ctx.restore();
    }else{
-    ctx.strokeStyle="rgba(255,255,255,.45)";ctx.lineWidth=3;ctx.lineCap="round";
-    var streak=p.speed==="fast"?52:p.speed==="slowball"?14:34;
-    for(var i=1;i<=3;i++){ctx.beginPath();ctx.moveTo(bp.x+i*24,bp.y-i*2);ctx.lineTo(bp.x+i*24+streak,bp.y-i*2);ctx.stroke()}
+    /* 軌道に沿った太い残像で、速い球でも目で追えるようにする */
+    ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
+    for(var ti2=5;ti2>=1;ti2--){
+     var tt3=Math.min(pt,1)-ti2*0.028;if(tt3<0)continue;
+     var tp3=ballPos(p,tt3),tp4=ballPos(p,Math.min(1,tt3+0.028));
+     ctx.globalAlpha=0.16+(5-ti2)*0.11;
+     ctx.strokeStyle="#10204a";ctx.lineWidth=Math.max(5,bp.r*1.05-ti2*1.6);
+     ctx.beginPath();ctx.moveTo(tp3.x,tp3.y);ctx.lineTo(tp4.x,tp4.y);ctx.stroke();
+     ctx.strokeStyle="#fff59d";ctx.lineWidth=Math.max(3,bp.r*0.62-ti2*1.1);
+     ctx.beginPath();ctx.moveTo(tp3.x,tp3.y);ctx.lineTo(tp4.x,tp4.y);ctx.stroke();
+    }
+    ctx.restore();
     drawBall(bp.x,bp.y,bp.r,t*(p.speed==="slowball"?4:14));
    }
   }else if(Math.random()<0.5){
@@ -1610,17 +1580,20 @@ function draw(now){
     /* 青い輪：投げた瞬間から大きく出て、白い輪に重なる瞬間＝打つ瞬間 */
     var ringR=meetR(me)*0.62+clamp(arriveIn,0,1.25)*150;
     ctx.save();ctx.translate(cursor.x,cursor.y);
-    ctx.globalAlpha=0.95;
-    ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=11;
+    ctx.globalAlpha=1;
+    ctx.strokeStyle="rgba(8,14,48,.85)";ctx.lineWidth=17;
     ctx.beginPath();ctx.arc(0,0,ringR,0,Math.PI*2);ctx.stroke();
-    ctx.strokeStyle=inJust?"#00e676":soon?"#ffd23f":"#29b6f6";ctx.lineWidth=inJust?9:7;
+    ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=13;
+    ctx.beginPath();ctx.arc(0,0,ringR,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle=inJust?"#00e676":soon?"#ffd23f":"#29b6f6";ctx.lineWidth=inJust?11:9;
     ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=inJust||soon?22:10;
     ctx.beginPath();ctx.arc(0,0,ringR,0,Math.PI*2);ctx.stroke();
     ctx.shadowBlur=0;
     /* 4方向の目印で収束が見えやすいように */
     ctx.fillStyle=inJust?"#00e676":soon?"#ffd23f":"#29b6f6";
     [[0,-1],[0,1],[-1,0],[1,0]].forEach(function(d){
-     ctx.beginPath();ctx.arc(d[0]*ringR,d[1]*ringR,inJust?9:7,0,Math.PI*2);ctx.fill();
+     ctx.beginPath();ctx.arc(d[0]*ringR,d[1]*ringR,inJust?11:9,0,Math.PI*2);ctx.fill();
+     ctx.strokeStyle="#10204a";ctx.lineWidth=3;ctx.stroke();
     });
     ctx.restore();
     /* 状態ラベル（カーソルの上） */
@@ -1637,12 +1610,14 @@ function draw(now){
    }
   var pulse=1+Math.sin(t*8)*0.05+(inJust?0.07:0);
   ctx.save();ctx.translate(cursor.x,cursor.y);ctx.scale(pulse,pulse);
-  ctx.strokeStyle=inJust?"#ffd23f":near?"#69f0ae":"rgba(255,255,255,.95)";ctx.lineWidth=inJust?5:4;
+  ctx.strokeStyle="rgba(8,14,48,.9)";ctx.lineWidth=11;
+  ctx.beginPath();ctx.arc(0,0,meetR(me)*0.62,0,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle=inJust?"#ffd23f":near?"#69f0ae":"#ffffff";ctx.lineWidth=inJust?7:6;
   ctx.shadowColor=inJust?"#ffd23f":near?"#69f0ae":"rgba(0,0,0,.5)";ctx.shadowBlur=inJust||near?16:6;
   ctx.beginPath();ctx.arc(0,0,meetR(me)*0.62,0,Math.PI*2);ctx.stroke();
   ctx.beginPath();ctx.arc(0,0,meetR(me)*0.30,0,Math.PI*2);
-  ctx.strokeStyle=near?"#69f0ae":"rgba(255,210,63,.95)";ctx.lineWidth=3;ctx.stroke();
-  ctx.shadowBlur=0;ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=3;
+  ctx.strokeStyle=near?"#69f0ae":"#ffd23f";ctx.lineWidth=4.5;ctx.stroke();
+  ctx.shadowBlur=0;ctx.strokeStyle="#ffffff";ctx.lineWidth=4.5;ctx.lineCap="round";
   [[0,-1],[0,1],[-1,0],[1,0]].forEach(function(d){
    ctx.beginPath();ctx.moveTo(d[0]*meetR(me)*0.72,d[1]*meetR(me)*0.72);
    ctx.lineTo(d[0]*meetR(me)*0.95,d[1]*meetR(me)*0.95);ctx.stroke();
@@ -1661,7 +1636,7 @@ function draw(now){
   var s=clamp(b.t/b.dur,0,1);
   var hgt=clamp((648-b.y)/420,0,1);
   ellipse(b.x,648,(15-8*s)*(1-hgt*0.45),4.5,"rgba(0,0,0,"+(0.30-hgt*0.17)+")");
-  drawBall(b.x,b.y,16-9*s,t*18);
+  drawBall(b.x,b.y,21-10*s,t*18);
   if(b.dist&&s>0.25&&s<1){
    ctx.font="800 30px 'M PLUS Rounded 1c',sans-serif";ctx.textAlign="center";
    ctx.fillStyle=b.dist>=FENCE?"#ffd23f":"#fff";
@@ -1790,7 +1765,7 @@ function toLobby(){
  $("hud").classList.remove("on");$("topbtns").classList.remove("on");
  $("actions").classList.remove("on");$("inset").classList.remove("on");
  $("pitchchip").classList.remove("on");$("result").classList.remove("on");$("pause").classList.remove("on");
- $("timingguide").classList.remove("on");timingUI.state="";
+ timingUI.state="";
  $("pitchpanel").classList.remove("on");
  $("countdown").style.display="none";
  $("lobby").classList.add("on");
